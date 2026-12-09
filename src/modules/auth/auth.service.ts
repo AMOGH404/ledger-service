@@ -47,8 +47,10 @@ export async function login({ email, password }: Credentials): Promise<{ token: 
     throw new AppError(401, "INVALID_CREDENTIALS", "Email or password is incorrect");
   }
 
-  // The token says "this is user <id>", signed with our secret so nobody can fake it.
-  const token = jwt.sign({ sub: user.id, email: user.email }, env.JWT_SECRET, {
+  // The token says "this is user <id>, with role <role>", signed with our secret so
+  // nobody can fake it. Note: if an admin's role changes, old tokens keep the old role
+  // until they expire (1 hour). That's the price of not checking the database every time.
+  const token = jwt.sign({ sub: user.id, email: user.email, role: user.role }, env.JWT_SECRET, {
     algorithm: "HS256",
     expiresIn: env.JWT_EXPIRES_IN_SECONDS,
   });

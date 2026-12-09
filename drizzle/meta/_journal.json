@@ -8,6 +8,13 @@
       "when": 1796839650370,
       "tag": "0000_slow_tinkerer",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796847050081,
+      "tag": "0001_accounts_and_ledger",
+      "breakpoints": true
     }
   ]
 }
