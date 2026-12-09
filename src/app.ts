@@ -1,13 +1,21 @@
 import express, { type Express } from "express";
+import { pool } from "./db/client.js";
+import { errorHandler } from "./middleware/errorHandler.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export function createApp(): Express {
   const app = express();
 
-  app.use(express.json());
+  app.use(express.json()); // turn JSON request bodies into req.body objects
 
-  app.get("/health", (_req, res) => {
-    res.json({ ok: true });
+  app.get("/health", async (_req, res) => {
+    await pool.query("SELECT 1");
+    res.json({ ok: true, db: "up" });
   });
+
+  app.use("/auth", authRouter); // all auth URLs start with /auth
+
+  app.use(errorHandler); // must be LAST, so it catches errors from everything above
 
   return app;
 }
