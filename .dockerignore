@@ -1,0 +1,8 @@
+# Never copy these into the image (secrets, local builds, things the build recreates).
+node_modules
+dist
+.env
+.git
+tests
+coverage
+*.log
